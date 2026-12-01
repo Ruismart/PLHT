@@ -1,4 +1,4 @@
-# PLHT
+# PLHT (will update very soon!)
 
 ## Description     
 
@@ -12,7 +12,7 @@ Using mouse intestinal scRNAseq WT data (Epcam+ Epithelial & Pdgfra+ Mesenchymal
 You can install the initial version of PLHT like so:
 
 ``` r
-devtools::install_github("Ruismart/PLHT", subdir="v1.0.0")
+devtools::install_github("Ruismart/PLHT", subdir="v1.1.0")
 ```
 
 ## Tutorial            
