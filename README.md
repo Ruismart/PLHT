@@ -101,7 +101,7 @@ where $\Large s_i$ is the resulting score and $\Large w$ is the projection vecto
 (the learned/developed score axis).
 
 
-After taking the course 'Artificial Intelligence in Life Sciences' (BIO4805 at Westlake), I've tried to extend this tool with additional three non-linear models.        
+After taking the course 'Artificial Intelligence in Life Sciences' (BIO4805 at Westlake instructed by Prof. Jianyang Zeng), I've tried to extend this tool with additional three non-linear models.        
 
 #### Model specifications
 
