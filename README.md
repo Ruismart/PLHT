@@ -59,6 +59,82 @@ test.seur <- plht.seur(seur.obj = test.seur,
 
   &emsp;&emsp;[**public single**](https://github.com/Ruismart/PLHT/tree/main/tutorial/) 
 
+           
+##            
+
+## Update             
+### v1.2.0e       
+(Experimental Version)             
+
+As the whole process is mixed with Maturation/Proliferation/Differentiation(+Turnover/Shedding for EpC), it would be a complex network dynamics, A linear coordinate to fit the five key time-course snapshots after birth is a quite concise way but might not be a proper model to mimic the actual biological programs.      
+
+#### An abstraction representation in a mathematical way                         
+
+Each cell's observed expression profile is modeled as a noisy, non-linear mixture
+of several latent biological factors:               
+
+$$
+z_i = (m_i, d_i, p_i, u_i, \ell_i)
+$$
+
+$$
+x_i = F(z_i, b_i) + \varepsilon_i
+$$
+
+where:
+
+- $x_i$: the observed expression vector of cell $i$;
+- $m_i$: maturation state;
+- $d_i$: differentiation state;
+- $p_i$: proliferation state;
+- $u_i$: turnover / epithelial shedding-and-replacement dynamics;
+- $\ell_i$: cell lineage / subtype identity;
+- $b_i$: technical factors such as batch and sequencing quality;
+- $F$: the unknown mixing process. We do **not** assume it is linear.
+
+#### PLHT as One Readout
+
+PLHT can be viewed as a single linear projection of the observed expression:
+
+$$
+s_i = w^\top x_i
+$$
+
+where $s_i$ is the resulting score and $w$ is the projection vector
+(the learned/developed score axis).
+
+
+After taking the AI4Bio course at Westlake (BIO4805), I've tried to extend this tool with additional three non-linear models.        
+
+#### Model specifications
+
+| Model | EpC input | Fib input | Scoring architecture |
+|---|---|---|---|
+| PLHT | PC3, PC5 | PC1, PC2 | Original fixed linear formula |
+| MLP | PC3, PC5 | PC1, PC2 | 2 → 16 → 8 → 1 |
+| AE | 2,211 features | 2,783 features | Encoder: features → 64 → 32 → 9; maturation head reads all nine latent dimensions |
+| Structured_AE | 2,211 features | 2,783 features | Same encoder; maturation head reads latent dimensions 1–3 only |
+
+For both autoencoders, the decoder reconstructs the input during training. It is not required when scoring a new dataset.
+
+The structured AE divides its nine-dimensional latent space into:
+
+- **dimensions 1–3:** maturation;
+- **dimensions 4–6:** lineage identity;
+- **dimensions 7–9:** proliferation.
+
+Only the maturation partition contributes to `Tc.EpC` or `Tc.Fib`. The lineage and proliferation heads provide auxiliary supervision during training and do not participate in scoring.
+
+  &emsp;&emsp;[**Modeling Details**](https://github.com/Ruismart/PLHT/tree/main/tutorial/)      
+
+#### Usage 
+```r
+# with one parameter 'model' added, the usage is exactly the same
+model = "PLHT"            # original v1.1 linear coordinate; default
+model = "MLP"             # multilayer perceptron
+model = "AE"              # supervised autoencoder
+model = "Structured_AE"   # structured supervised autoencoder
+```
 
 
 ## 
@@ -66,10 +142,11 @@ test.seur <- plht.seur(seur.obj = test.seur,
 --
 
 ## How to cite       
-
-...wait...
-
-
+                    
+Xiaoran Zhao, Shaorui Liu, Ruodi Yang, Huiting Xi, Wenjun Lu, Jiawei Wang, Hui Li, Yinsheng Wang, Heping Xu, Danyang He. A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. Cell. 2026 Dec 2: S0092-8674(26)01391-7. https://doi.org/10.1016/j.cell.2026.11.009.                 
+             
+https://github.com/Ruismart/Kdm6b-Brain-Gut             
+               
 
 
 
