@@ -64,44 +64,44 @@ test.seur <- plht.seur(seur.obj = test.seur,
 
 ## Update             
 ### v1.2.0e       
-(Experimental Version)             
+(Experimental Version 202612)             
 
 As the whole process is mixed with Maturation/Proliferation/Differentiation(+Turnover/Shedding for EpC), it would be a complex network dynamics, A linear coordinate to fit the five key time-course snapshots after birth is a quite concise way but might not be a proper model to mimic the actual biological programs.      
 
-#### An abstract representation in a mathematical way                         
+#### An abstract representation in a mathematical way would look like this                         
 
 Each cell's observed expression profile is modeled as a noisy, non-linear mixture
 of several latent biological factors:               
 
 $$
-z_i = (m_i, d_i, p_i, \ell_i)
+\Large z_i = (m_i, d_i, p_i, \ell_i)
 $$
 
 $$
-x_i = F(z_i, b_i) + \varepsilon_i
+\Large x_i = F(z_i, b_i) + \varepsilon_i
 $$
 
 where:
 
-- $x_i$: the observed expression vector of cell $i$;
-- $m_i$: maturation state;
-- $d_i$: differentiation state;
-- $p_i$: proliferation state;
-- $\ell_i$: cell lineage / subtype identity;
-- $b_i$: technical factors such as batch and sequencing quality;
-- $F$: the unknown mixing process. We do **not** assume it is linear.
+- $\Large x_i$: the observed expression vector of cell $\Large i$;
+- $\Large m_i$: maturation state;
+- $\Large d_i$: differentiation state;
+- $\Large p_i$: proliferation state;
+- $\Large \ell_i$: cell lineage / subtype identity;
+- $\Large b_i$: technical factors such as batch and sequencing quality;
+- $\Large F$: the unknown mixing process. We do **not** assume it is linear.
 
 PLHT(v1.1.0) as One Readout, could be viewed as a single linear projection of the observed expression:
 
 $$
-s_i = w^\top x_i
+\Large s_i = w^\top x_i
 $$
 
-where $s_i$ is the resulting score and $w$ is the projection vector
+where $\Large s_i$ is the resulting score and $\Large w$ is the projection vector
 (the learned/developed score axis).
 
 
-After taking the AI4Bio course at Westlake (BIO4805), I've tried to extend this tool with additional three non-linear models.        
+After taking the course 'Artificial Intelligence in Life Sciences' (BIO4805 at Westlake), I've tried to extend this tool with additional three non-linear models.        
 
 #### Model specifications
 
