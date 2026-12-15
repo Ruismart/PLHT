@@ -68,13 +68,13 @@ test.seur <- plht.seur(seur.obj = test.seur,
 
 As the whole process is mixed with Maturation/Proliferation/Differentiation(+Turnover/Shedding for EpC), it would be a complex network dynamics, A linear coordinate to fit the five key time-course snapshots after birth is a quite concise way but might not be a proper model to mimic the actual biological programs.      
 
-#### An abstraction representation in a mathematical way                         
+#### An abstract representation in a mathematical way                         
 
 Each cell's observed expression profile is modeled as a noisy, non-linear mixture
 of several latent biological factors:               
 
 $$
-z_i = (m_i, d_i, p_i, u_i, \ell_i)
+z_i = (m_i, d_i, p_i, \ell_i)
 $$
 
 $$
@@ -87,14 +87,11 @@ where:
 - $m_i$: maturation state;
 - $d_i$: differentiation state;
 - $p_i$: proliferation state;
-- $u_i$: turnover / epithelial shedding-and-replacement dynamics;
 - $\ell_i$: cell lineage / subtype identity;
 - $b_i$: technical factors such as batch and sequencing quality;
 - $F$: the unknown mixing process. We do **not** assume it is linear.
 
-#### PLHT as One Readout
-
-PLHT can be viewed as a single linear projection of the observed expression:
+PLHT(v1.1.0) as One Readout, could be viewed as a single linear projection of the observed expression:
 
 $$
 s_i = w^\top x_i
