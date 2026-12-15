@@ -130,7 +130,7 @@ Only the maturation partition contributes to `Tc.EpC` or `Tc.Fib`. The lineage a
 model = "PLHT"            # original v1.1 linear coordinate; default
 model = "MLP"             # multilayer perceptron
 model = "AE"              # supervised autoencoder
-model = "Std.AE"   # structured supervised autoencoder
+model = "Std.AE"          # structured supervised autoencoder
 ```
 
 
